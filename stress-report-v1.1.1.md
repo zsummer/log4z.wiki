@@ -5,17 +5,17 @@
 Windows7, CPU I3-3550, MEM 8G 1600, Disk 1T 7200  
 
 
-## 单条日志内容长度26字节, 单条写入文件总长83字节, 3条线程进行模拟频繁打日志.
+## 单条日志内容长度100字节, , 3条线程进行模拟频繁打日志.
 ovg:   
-   log count: 295506 n/s, data bytes: 24690 KB/s, max waiting queue length: 12924(avg 2383~6512), CPU: 14%
+   log count: 112956 n/s, data bytes: 17539 KB/s, waiting queue: 2200, CPU: 6%
 
-## 单条日志内容长度1000字节, 3条线程进行模拟频繁打日志.
+## 单条日志内容长度1024字节, 3条线程进行模拟频繁打日志.
 ovg:   
-   log count: 39351 n/s, data bytes: 30459 KB/s, max waiting queue length: 1783 (avg 353 ~1577), CPU: 12%
+   log count: 26853 n/s, data bytes: 28400 KB/s, waiting queue: 931, CPU: 8%
 
 
 
-# On Linux  
+# On virtual machine Linux  
 =========
 CentOS 6.3 in VMWare 8.0.
 ## 单条日志内容长度26字节, 单条写入文件总长83字节, 3条线程进行模拟频繁打日志.
@@ -24,4 +24,3 @@ ovg:
 ## 单条日志内容长度1000字节, 3条线程进行模拟频繁打日志.
 ovg:   
    log count: 15088 n/s, data bytes: 11628 KB/s, max waiting queue length: 646 (avg 89~358), CPU: 6%
-
