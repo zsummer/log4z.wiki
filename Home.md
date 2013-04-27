@@ -73,4 +73,15 @@ bin
 ![fast_output.png](https://raw.github.com/zsummer/wiki-pic/master/log4z/fast_output.png)  
   
 # How to use log4z  
-
+### 最简使用示例  
+1. 首先  启动log4z日志系统  
+> ILog4zManager::GetInstance()->Start();  
+2. 现在开始已经可以在任意线程内很优雅的使用  
+> LOGD(" *** " << "hellow wolrd" <<" *** ");  
+> LOGI("loginfo");  
+> LOGW("log warning");  
+> LOGE("log err");  
+> LOGA("log alarm");  
+> LOGF("log fatal");  
+这些接口会自己录入到主日志文件中 即以进程名命名的日志文  
+3. 结束操作:  不需要做任何销毁操作, 在程序正常退出的情况下(例如 非崩溃 非系统异常断电关机) log4z会安全的自我销毁.    
