@@ -27,6 +27,50 @@ log4z另外一个优秀的地方则是根据日志的等级不同予以不同的
 6. display to screen with different color.  
    屏幕日志为彩色输出, 信息简约整洁.  
  
+# The  log output file  
+日志文件的输出可以通过配置文件或者在程序启动时进行灵活的配置  
+***  
+示例配置文件如下:  
+config.cfg  
+![config.cfg](https://raw.github.com/zsummer/wiki-pic/master/log4z/config.png)  
+***  
+实际产生的路径如下  
+* 配置文件中每个段(大括号括起来的字符串)对应一个实际的日志文件  
+* 每个日志文件都可以单独配置其路径, 日志级别, 屏幕输出控制等  
+* 每个路径下会创建一个月目录, 每个月更换一次,  格式为 xxxx_xx (年_月)   
+* 每个日志文件每天更换一次, 每次启动程序更换一次, 格式为 name_年_月_日_进程ID.log  
+***
+bin  
+├── AdvacedLog  
+│   └── 2013_04  
+│       ├── Dynamic_2013_04_25_002762.log  
+│       ├── Dynamic_2013_04_27_002836.log  
+│       ├── FileConfig_2013_04_25_002762.log  
+│       └── FileConfig_2013_04_27_002836.log  
+├── MainLog  
+│   └── 2013_04  
+│       ├── advanced_test_2013_04_25_002762.log  
+│       ├── advanced_test_2013_04_27_002836.log  
+│       └── stress_test_2013_04_25_002770.log  
+├── Stress  
+│   └── 2013_04  
+│       ├── Monitor_2013_04_25_002770.log  
+│       ├── MySql_2013_04_25_002770.log  
+│       └── NetWork_2013_04_25_002770.log  
 
-   
+***   
+fast_test示例程序产生的日志内容
+> 2013-04-27 22:54:26 LOG_ALARM -----------------  log4z thread started!   ----------------------------  
+> 2013-04-27 22:54:26 LOG_ALARM  logger id=0 path=./log/ name=fast_test  
+> 2013-04-27 22:54:26 LOG_DEBUG  *** hellow wolrd ***  ( fast_test.cpp ) : 16  
+> 2013-04-27 22:54:26 LOG_INFO loginfo ( fast_test.cpp ) : 17  
+> 2013-04-27 22:54:26 LOG_WARN log warning ( fast_test.cpp ) : 18  
+> 2013-04-27 22:54:26 LOG_ERROR log err ( fast_test.cpp ) : 19  
+> 2013-04-27 22:54:26 LOG_ALARM log alarm ( fast_test.cpp ) : 20  
+> 2013-04-27 22:54:26 LOG_FATAL log fatal ( fast_test.cpp ) : 21  
+  
+对应的linux下截图  
+![fast_output.png](https://raw.github.com/zsummer/wiki-pic/master/log4z/fast_output.png)  
+  
 # How to use log4z  
+
