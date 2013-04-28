@@ -31,8 +31,34 @@ log4z另外一个优秀的地方则是根据日志的等级不同予以不同的
 日志文件的输出可以通过配置文件或者在程序启动时进行灵活的配置  
 ***  
 ### 示例配置文件如下:  
-config.cfg  
-![config.cfg](https://raw.github.com/zsummer/wiki-pic/master/log4z/config.png)  
+config.cfg   
+> \#log4z  
+>   
+> \#section name is log name  
+> \#path defalt is ./log/  
+> \#level value must in "ALL, DEBUG, INFO, WARN, ERROR, ALARM, FATAL".  
+> \#display defalt is true  
+> [Main]  
+> path=./MainLog/  
+> level = ALL  
+> display = true  
+> 
+> [Dynamic]  
+> path = ./AdvacedLog  
+> [FileConfig]  
+> path = ./AdvacedLog  
+> \#level=DEBUG  
+> \#display=true  
+>   
+> [MySql]  
+> path = ./Stress  
+> [NetWork]  
+> path = ./Stress  
+> [Monitor]  
+> path = ./Stress  
+> \#  
+
+  
 ***  
 ### 实际产生的路径如下  
 * 配置文件中每个段(大括号括起来的字符串)对应一个实际的日志文件  
