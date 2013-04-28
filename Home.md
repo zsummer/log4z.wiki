@@ -111,4 +111,18 @@ bin
 `LOGA("log alarm");`  
 `LOGF("log fatal");`  
   
-3. 结束操作:  不需要做任何销毁操作, 在程序正常退出的情况下(例如 非崩溃 非系统异常断电关机) log4z会安全的自我销毁.    
+3. 结束操作:  不需要做任何销毁操作, 在程序正常退出的情况下(例如 非崩溃 非系统异常断电关机) log4z会安全的自我销毁.   
+  
+###  通过文件配置或者动态创建多个日志记录器  
+* 动态创建日志器的方式获取ID  
+`LoggerId idDynamic = ILog4zManager::GetInstance()->CreateLogger("Dynamic");`  
+* 通过配置文件获取日志器ID  
+`ILog4zManager::GetInstance()->Config("config.cfg");`  
+`LoggerId idFromConfig = ILog4zManager::GetInstance()->FindLogger("FileConfig");`  
+* 如果动态创建的日志器和配置文件中的日志器重复, 那么靠后的操作将覆盖前面的配置, ID不变.  
+* 启动log4z  
+`ILog4zManager::GetInstance()->Start();`  
+* 把日志记录到指定ID  
+`LOG_DEBUG(idFromConfig, "FileConfig DEBUG");`  
+`LOG_INFO(idDynamic, "idDynamic INFO");`  
+* 结束操作: 自动安全销毁 不需要额外的结束操作.  
