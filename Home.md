@@ -101,13 +101,14 @@ bin
 # How to use log4z  
 ### 最简使用示例  
 1. 首先  启动log4z日志系统  
-> ILog4zManager::GetInstance()->Start();  
+`ILog4zManager::GetInstance()->Start();`  
 2. 现在开始已经可以在任意线程内很优雅的使用  
-> LOGD(" *** " << "hellow wolrd" <<" *** ");  
-> LOGI("loginfo");  
-> LOGW("log warning");  
-> LOGE("log err");  
-> LOGA("log alarm");  
-> LOGF("log fatal");  
-这些接口会自己录入到主日志文件中 即以进程名命名的日志文  
+以下这些接口将会把日志内容以不同级别(LOGD DEBUG, LOGI INFO ...)录入到主日志文件中:  
+`LOGD(" *** " << "hellow wolrd" <<" *** ");`  
+`LOGI("loginfo");`  
+`LOGW("log warning");`  
+`LOGE("log err");`  
+`LOGA("log alarm");`  
+`LOGF("log fatal");`  
+  
 3. 结束操作:  不需要做任何销毁操作, 在程序正常退出的情况下(例如 非崩溃 非系统异常断电关机) log4z会安全的自我销毁.    
