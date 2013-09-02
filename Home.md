@@ -42,7 +42,7 @@ config.cfg
 > path=./MainLog/  
 > level = ALL  
 > display = true  
-> monthdir = true
+> monthdir = true  
 > 
 > [Dynamic]  
 > path = ./AdvacedLog  
@@ -50,11 +50,14 @@ config.cfg
 > path = ./AdvacedLog  
 > \#level=DEBUG  
 > \#display=true  
+> monthdir = true  
 >   
 > [MySql]  
 > path = ./Stress  
+> monthdir = true  
 > [NetWork]  
 > path = ./Stress  
+> monthdir = true  
 > [Monitor]  
 > path = ./Stress  
 > \#  
