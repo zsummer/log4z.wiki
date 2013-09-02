@@ -8,7 +8,7 @@ log4z是一款开源的轻量级的跨平台日志库 主要针对7*24小时服�
 ### log4z提供多日志分流机制, 用户可通过配置文件或者在程序中动态创建的方式生成多个日志器进行不同的日志输出工作.  [log4z provide multiple log triage mechanism, the user can configure the file or created dynamically in the program means for generating a plurality of different logger log output work]  
 > 例如 在一个完整的后端服务中, 可以创建一个日志器进行打印DB操作产生的警告与错误日志, 然后再创建一个日志器进行打印网络底层可能产生的网络错误信息, 而逻辑部分则使用log4z默认的主日志器进行打印输出, 并且他们都是线程安全的.[For example, in a complete back-end service, you can create a logger for printing DB operation generated warnings and error logs, and then create a logger for printing network infrastructure network may produce an error message, and the logical part of the default using log4z master logger for print output, and they are thread-safe.]  
 
-log4z的所有日志器都可以通过配置文件进行初始化设定或者通过SetXXX接口进行动态更改其属性, 这些属性包括日志器的文件名, 日志过滤等级, 屏幕输出控制等, 每个日志器对应一个日志输出文件, 每个文件每天自动更换一次 每月更换一次目录.[log4z all logger can be set via the configuration file to initialize or through SetXXX interface to dynamically change its properties, which include the log's file name, log filter level, the screen output control, etc., each corresponding to a logger log output files, each file automatically replaced once a day once a month replacement directory.]  
+log4z的所有日志器都可以通过配置文件进行初始化设定或者通过SetXXX接口进行动态更改其属性, 这些属性包括日志器的文件名, 日志过滤等级, 屏幕输出控制等, 每个日志器对应一个日志输出文件, 每个文件每天自动更换一次 每月(可禁用)更换一次目录.[log4z all logger can be set via the configuration file to initialize or through SetXXX interface to dynamically change its properties, which include the log's file name, log filter level, the screen output control, etc., each corresponding to a logger log output files, each file automatically replaced once a day, once a month(option) replacement directory.]  
 
 log4z另外一个优秀的地方则是根据日志的等级不同予以不同的颜色展示, 日志级别越高 则颜色越醒目, 因此可以在调试程序时候非常舒适的找到警告或者错误日志.[Log4z is another good place is according to different log level to different colors, higher log level more eye-catching color, so it can be in the debugger when very comfortable to find a warning or error log.]  
 
@@ -42,6 +42,7 @@ config.cfg
 > path=./MainLog/  
 > level = ALL  
 > display = true  
+> monthdir = true
 > 
 > [Dynamic]  
 > path = ./AdvacedLog  
@@ -63,26 +64,26 @@ config.cfg
 ### 产生的路径如下[Following the path]  
 * 配置文件中每个段(大括号括起来的字符串)对应一个实际的日志文件[Each section of the configuration file (string bracketed) corresponds to an actual log file]  
 * 每个日志文件都可以单独配置其路径, 日志级别, 屏幕输出控制等[Each log file can be individually configured its path, log level, the screen output control]  
-* 每个路径下会创建一个月目录, 每个月更换一次,  格式为 xxxx_xx (年_月) [Each path will create a directory change once a month, every month, the format of xxxx_xx (years _ month)]   
-* 每个日志文件每天更换一次, 每次启动程序更换一次, 格式为 name_年_月_日_进程ID.log [Each log file once a day, each time you start the program change time, the format for name_ years _ month _ day _ processID.log]  
+* (option)每个路径下会创建一个月目录, 每个月更换一次,  格式为 xxxx_xx (年_月) [Each path will create a directory change once a month, every month, the format of xxxx_xx (years _ month)]   
+* 每个日志文件每天更换一次, 每次启动程序更换一次, 格式为 name_年月日_时分_进程ID.log [Each log file once a day, each time you start the program change time, the format for name_ years month day _ hour min _ processID.log]  
 ***
 bin  
 ├── AdvacedLog  
 │   └── 2013_04  
-│       ├── Dynamic_2013_04_25_002762.log  
-│       ├── Dynamic_2013_04_27_002836.log  
-│       ├── FileConfig_2013_04_25_002762.log  
-│       └── FileConfig_2013_04_27_002836.log  
+│       ├── Dynamic_20130425_2202_002762.log  
+│       ├── Dynamic_20130427__2202_002836.log  
+│       ├── FileConfig_20130425__2202_002762.log  
+│       └── FileConfig_20130427__2202_002836.log  
 ├── MainLog  
 │   └── 2013_04  
-│       ├── advanced_test_2013_04_25_002762.log  
-│       ├── advanced_test_2013_04_27_002836.log  
-│       └── stress_test_2013_04_25_002770.log  
+│       ├── advanced_test_20130425_2202_002762.log  
+│       ├── advanced_test_20130427_2202_002836.log  
+│       └── stress_test_20130425_2202_002770.log  
 ├── Stress  
 │   └── 2013_04  
-│       ├── Monitor_2013_04_25_002770.log  
-│       ├── MySql_2013_04_25_002770.log  
-│       └── NetWork_2013_04_25_002770.log  
+│       ├── Monitor_20130425_2202_002770.log  
+│       ├── MySql_20130425_2202_002770.log  
+│       └── NetWork_20130425_2202_002770.log  
 
 ***   
 ### fast_test示例程序产生的日志内容[The fast_test sample program generated log content]
