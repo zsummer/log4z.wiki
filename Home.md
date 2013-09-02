@@ -31,62 +31,69 @@ log4z另外一个优秀的地方则是根据日志的等级不同予以不同的
 日志文件的输出可以通过配置文件或者在程序启动时进行灵活的配置[The output log file through a configuration file or when the program starts a flexible configuration]  
 ***  
 ### 示例配置文件如下[For example]:  
+***  
 config.cfg   
-> \#log4z  
->   
-> \#section name is log name  
-> \#path defalt is ./log/  
-> \#level value must in "ALL, DEBUG, INFO, WARN, ERROR, ALARM, FATAL".  
-> \#display defalt is true  
-> [Main]  
-> path=./MainLog/  
-> level = ALL  
-> display = true  
-> monthdir = true  
-> 
-> [Dynamic]  
-> path = ./AdvacedLog  
-> [FileConfig]  
-> path = ./AdvacedLog  
-> \#level=DEBUG  
-> \#display=true  
-> monthdir = true  
->   
-> [MySql]  
-> path = ./Stress  
-> monthdir = true  
-> [NetWork]  
-> path = ./Stress  
-> monthdir = true  
-> [Monitor]  
-> path = ./Stress  
-> \#  
-
+\#log4z  
   
+\#section name is log name  
+\#path defalt is ./log/  
+\#level value must in "ALL, DEBUG, INFO, WARN, ERROR, ALARM, FATAL".  
+\#display defalt is true  
+  
+  
+\#[Main]  
+\#path=./MainLog/  
+\#level = ALL  
+\#display = true  
+\#monthdir = false  
+  
+[FileConfig]  
+path = ./AdvacedLog  
+\#level=DEBUG  
+\#display=true  
+\#monthdir = false  
+  
+[MySql]  
+path = ./Stress  
+[NetWork]  
+path = ./Stress  
+[Monitor]  
+path = ./Stress  
+  
+***   
 ***  
 ### 产生的路径如下[Following the path]  
 * 配置文件中每个段(大括号括起来的字符串)对应一个实际的日志文件[Each section of the configuration file (string bracketed) corresponds to an actual log file]  
 * 每个日志文件都可以单独配置其路径, 日志级别, 屏幕输出控制等[Each log file can be individually configured its path, log level, the screen output control]  
 * (option)每个路径下会创建一个月目录, 每个月更换一次,  格式为 xxxx_xx (年_月) [Each path will create a directory change once a month, every month, the format of xxxx_xx (years _ month)]   
 * 每个日志文件每天更换一次, 每次启动程序更换一次, 格式为 name_年月日_时分_进程ID.log [Each log file once a day, each time you start the program change time, the format for name_ years month day _ hour min _ processID.log]  
-***
+***  
 bin  
-├── AdvacedLog  
-│   └── 2013_04  
-│       ├── Dynamic_20130425_2202_002762.log  
-│       ├── Dynamic_20130427__2202_002836.log  
-│       ├── FileConfig_20130425__2202_002762.log  
-│       └── FileConfig_20130427__2202_002836.log  
-├── MainLog  
-│   └── 2013_04  
-│       ├── advanced_test_20130425_2202_002762.log  
-│       ├── advanced_test_20130427_2202_002836.log  
-│       └── stress_test_20130425_2202_002770.log  
-├── Stress  
-│       ├── Monitor_20130425_2202_002770.log  
-│       ├── MySql_20130425_2202_002770.log  
-│       └── NetWork_20130425_2202_002770.log  
-
+├─AdvacedLog  
+│      FileConfig_20130902_1330_003688.log  
+│      FileConfig_20130902_1331_005964.log  
+│      FileConfig_20130902_1331_006100.log  
+│  
+├─log  
+│      advanced_test_20130902_1330_003688.log  
+│      advanced_test_20130902_1331_005964.log  
+│      advanced_test_20130902_1331_006100.log  
+│      Dynamic_20130902_1330_003688.log  
+│      Dynamic_20130902_1331_005964.log  
+│      Dynamic_20130902_1331_006100.log  
+│      fast_test_20130902_1329_005024.log  
+│      fast_test_20130902_1331_002628.log  
+│      stress_test_20130902_1331_002640.log  
+│      stress_test_20130902_1333_004472.log  
+│  
+└─Stress  
+        Monitor_20130902_1331_002640.log  
+        Monitor_20130902_1333_004472.log  
+        MySql_20130902_1331_002640.log  
+        MySql_20130902_1333_004472.log  
+        NetWork_20130902_1331_002640.log  
+        NetWork_20130902_1333_004472.log  
+  
 ***   
 ### fast_test示例程序产生的日志内容[The fast_test sample program generated log content]
 > 2013-04-27 22:54:26 LOG_ALARM -----------------  log4z thread started!   ----------------------------  
