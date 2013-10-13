@@ -59,37 +59,12 @@ E:\GITHUB\LOG4Z\PROJECT\BIN
 ───│────NetWork_2013101313_007196_003.log  
 ───│────NetWork_2013101313_007196_004.log  
 ***  
-### fast_test示例程序产生的日志内容[The fast_test sample program generated log content]  
+### 日志内容[log content]  
+![fast_output_linux.png](https://raw.github.com/zsummer/wiki-pic/master/log4z/fast_output_linux.png)  
+![fast_output_windows.png](https://raw.github.com/zsummer/wiki-pic/master/log4z/fast_output_windows.png)  
 
-
-对应的linux下截图[The corresponding Linux screenshot]  
-![fast_output.png](https://raw.github.com/zsummer/wiki-pic/master/log4z/fast_output.png)  
-  
 # How to use log4z  
-### 最简使用示例[The simplest example]  
-1. 启动log4z日志系统[Start the log4z log system]  
-`ILog4zManager::GetInstance()->Start();`  
-2. 现在开始已经可以在任意线程内很优雅的使用[Now already can be used in arbitrary thread is elegant]  
-以下这些接口将会把日志内容以不同级别(LOGD DEBUG, LOGI INFO ...)录入到主日志文件中:  
-`LOGD(" *** " << "hellow wolrd" <<" *** ");`  
-`LOGI("loginfo");`  
-`LOGW("log warning");`  
-`LOGE("log err");`  
-`LOGA("log alarm");`  
-`LOGF("log fatal");`  
-  
-3. 结束操作:  不需要做任何销毁操作, 在程序正常退出的情况下(例如 非崩溃 非系统异常断电关机) log4z会安全的自我销毁[The end of operation: don't need to do any destruction in operation, from the normal procedures circumstances (such as non collapse not abnormal power off) log4z safety self destruction.].   
-  
-### 通过文件配置或者动态创建多个日志记录器[Through configuration files or create multiple dynamic logger]  
-* 动态创建日志器的方式获取ID[Gets the ID dynamic create log device]  
-`LoggerId idDynamic = ILog4zManager::GetInstance()->CreateLogger("Dynamic");`  
-* 通过配置文件获取日志器ID[Gets the log ID through the configuration file]  
-`ILog4zManager::GetInstance()->Config("config.cfg");`  
-`LoggerId idFromConfig = ILog4zManager::GetInstance()->FindLogger("FileConfig");`  
-* 如果动态创建的日志器和配置文件中的日志器重复, 那么靠后的操作将覆盖前面的配置, ID不变[If the log device log is created dynamically and in the configuration file to repeat, so on the operation will cover in front of the configuration, ID invariant].  
-* 启动log4z[Start log4z]  
-`ILog4zManager::GetInstance()->Start();`  
-* 把日志记录到指定ID[The log record to the specified ID]  
-`LOG_DEBUG(idFromConfig, "FileConfig DEBUG");`  
-`LOG_INFO(idDynamic, "idDynamic INFO");`  
-* 结束操作: 自动安全销毁 不需要额外的结束操作[The end of operation: automatic safety destruction does not need additional end].  
+![hellow_world.png](https://raw.github.com/zsummer/wiki-pic/master/log4z/hellow_world.png)  
+
+# configure file view  
+![config.png](https://raw.github.com/zsummer/wiki-pic/master/log4z/config.png)  
