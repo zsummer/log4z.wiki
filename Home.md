@@ -12,23 +12,23 @@ log4z是一款开源的轻量级的跨平台日志库 主要针对7*24小时服�
 1. MIT open source license,very liberal.  
    MIT开源授权 授权的限制非常小. 
 2. Lightweight and cross platform.  
-   轻量级, 跨linux & windows平台. 
+   轻量级, 跨linux & windows平台.
 3. Complete priority filter control.  
    完整的日志优先级过滤控制.
-4. Multi-logger output,  thread safe.  
-   多日志分流 多线程安全.  
+4. Multi-Logger output, rolling file,  thread safe.  
+   多日志分流,滚动日志, 多线程安全.  
 5. Display to screen with different color.  
    屏幕日志为彩色输出, 信息简约整洁.  
-6. Support configure from file.  
-   可通过配置文件全程配置.  
-7. Support hot-update configure.  
-   支持配置热更新.  
+6. Support configure from file and hot update, or can fast work without any config.
+   可通过配置文件配置并进行配置热更新,也可以不做任何配置直接快速使用.
+7. Support format-style and stream-style write log.  
+   支持格式化形式和流形式输入日志.  
 
 # The  log file  
 日志文件的输出可以通过配置文件或者在程序启动时进行灵活的配置[The output log file through a configuration file or when the program starts a flexible configuration]  
 ### file name format / 文件命名格式:  
 LogName_YearMonthDayHourMinute_ProcessID_BlockNumber.log    
-日志名_年月日时分_进程ID_文件分块编号.log  
+日志名_年月日时分_进程ID_文件滚动分块编号.log  
   
 ***   
 E:\GITHUB\LOG4Z\PROJECT\BIN  
