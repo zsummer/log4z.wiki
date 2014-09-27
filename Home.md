@@ -18,18 +18,19 @@ Log4z是一款开源的轻量级的跨平台日志库 主要针对7*24小时服�
 2. Cross Platform Linux & Windows & mac, Lightweight  only one cpp sourse file one header file.  
    跨平台支持linux & windows & mac, 轻量级 只有一个头文件和一个cpp文件.  
   
-3. 不需要关心创建和销毁等问题 全部自动化.  
+3. Needless library create or delete. It's all automation.
+   不需要关心创建和销毁等问题 全部自动化.  
    
-4. Multi-Logger Output, Rolling File, Priority Filter, Thread Safe.  
+4. Support multi-output-Logger, support rolling log file, support priority Filter, support thread Safe.  
    支持多日志分流,滚动日志记录, 优先级过滤, 多线程安全.  
 
 5. Screen Display Log with Different Color.  
    屏显日志彩色输出.  
 
-6. Support format-style and stream-style write log.  
+6. Support format-style or stream-style  to write log.  
    支持格式化形式和流形式输入日志.  
 
-7. Support configure from file and hot update, or can direct fast work without any config.  
+7. Support configure from file and hot update, and It can direct fast work without any config.  
    可通过配置文件配置并进行配置热更新,也可以不做任何配置直接快速使用.  
 
 
@@ -91,6 +92,5 @@ Add files log4z.cpp log4z.h and compile together in the existing projects
 
 #About The Author  
 Auther: YaweiZhang  
-Web Site: www.zsummer.net  
 Mail: yawei_zhang@foxmail.com  
 GitHub: https://github.com/zsummer  
